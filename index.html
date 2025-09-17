@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сладкий Рай - Вкусные Пирожные</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+        
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .font-inter { font-family: 'Inter', sans-serif; }
+        
+        .cake-card {
+            transition: all 0.3s ease;
+            background: linear-gradient(145deg, #ffffff, #f8f9fa);
+        }
+        
+        .cake-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .cart-badge {
+            animation: bounce 0.5s ease-in-out;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .price-som {
+            color: #e91e63;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <div class="text-3xl mr-3">🧁</div>
+                    <h1 class="font-playfair text-2xl font-bold text-gray-800">Сладкий Рай</h1>
+                </div>
+                
+                <div class="flex items-center space-x-6">
+                    <div class="hidden md:flex items-center space-x-4 text-sm text-gray-600">
+                        <div class="flex items-center">
+                            <span class="mr-2">📍</span>
+                            <span>ул. Боконбаева 86</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="mr-2">📞</span>
+                            <span>+996 990 888 511</span>
+                        </div>
+                    </div>
+                    
+                    <button onclick="toggleCart()" class="relative bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-full transition-colors">
+                        <span class="mr-2">🛒</span>
+                        Корзина
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-96 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1989&q=80" 
+             alt="Красивые пирожные" 
+             class="w-full h-full object-cover"
+             onerror="this.src=''; this.alt='Изображение не загрузилось'; this.style.display='none'; this.parentElement.classList.add('hero-bg'); this.parentElement.innerHTML='<div class=\'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20 text-white\'><h2 class=\'font-playfair text-5xl font-bold mb-6\'>Самые Вкусные Пирожные в Городе</h2><p class=\'text-xl mb-8 opacity-90\'>Свежие, нежные и невероятно вкусные пирожные каждый день</p><div class=\'flex justify-center space-x-4 text-4xl\'><span>🍰</span><span>🧁</span><span>🍮</span><span>🎂</span><span>🥧</span></div></div>';">
+        
+        <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+        
+        <div class="absolute inset-0 flex items-center justify-center">
+            <div class="text-center text-white px-4">
+                <h2 class="font-playfair text-5xl font-bold mb-6 drop-shadow-lg">Самые Вкусные Пирожные в Городе</h2>
+                <p class="text-xl mb-8 drop-shadow-md">Свежие, нежные и невероятно вкусные пирожные каждый день</p>
+                <div class="flex justify-center space-x-4 text-4xl drop-shadow-lg">
+                    <span>🍰</span><span>🧁</span><span>🍮</span><span>🎂</span><span>🥧</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="font-playfair text-3xl font-bold text-center mb-12 text-gray-800">Наши Пирожные</h3>
+            
+            <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Products will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed right-0 top-0 h-full w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50">
+        <div class="p-6 border-b">
+            <div class="flex justify-between items-center">
+                <h3 class="font-playfair text-2xl font-bold">Корзина</h3>
+                <button onclick="toggleCart()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+            </div>
+        </div>
+        
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6">
+            <p class="text-gray-500 text-center">Корзина пуста</p>
+        </div>
+        
+        <div class="border-t p-6">
+            <div class="flex justify-between items-center mb-4">
+                <span class="font-semibold text-lg">Итого:</span>
+                <span id="cart-total" class="font-bold text-xl price-som">0 сом</span>
+            </div>
+            <button onclick="checkout()" class="w-full bg-pink-500 hover:bg-pink-600 text-white py-3 rounded-lg font-semibold transition-colors">
+                Оформить заказ
+            </button>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black bg-opacity-50 hidden z-40" onclick="toggleCart()"></div>
+
+    <!-- Contact Section -->
+    <section class="bg-gray-800 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="font-playfair text-3xl font-bold mb-6">Свяжитесь с нами</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-4">📍</span>
+                            <div>
+                                <p class="font-semibold">Адрес:</p>
+                                <p>ул. Боконбаева 86</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-4">📞</span>
+                            <div>
+                                <p class="font-semibold">Телефон:</p>
+                                <p>+996 990 888 511</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-4">🕒</span>
+                            <div>
+                                <p class="font-semibold">Режим работы:</p>
+                                <p>Ежедневно с 9:00 до 21:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-playfair text-3xl font-bold mb-6">Почему выбирают нас?</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center"><span class="mr-3">✨</span> Свежие ингредиенты каждый день</li>
+                        <li class="flex items-center"><span class="mr-3">👨‍🍳</span> Опытные кондитеры</li>
+                        <li class="flex items-center"><span class="mr-3">🚚</span> Быстрая доставка</li>
+                        <li class="flex items-center"><span class="mr-3">💝</span> Индивидуальные заказы</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Products data
+        const products = [
+            { id: 1, name: "Наполеон", price: 120, emoji: "🍰", description: "Классический торт с нежным кремом" },
+            { id: 2, name: "Тирамису", price: 150, emoji: "☕", description: "Итальянский десерт с кофе" },
+            { id: 3, name: "Чизкейк", price: 140, emoji: "🧀", description: "Нежный творожный торт" },
+            { id: 4, name: "Эклер", price: 80, emoji: "🥖", description: "Заварное пирожное с кремом" },
+            { id: 5, name: "Макарон", price: 60, emoji: "🌈", description: "Французское миндальное печенье" },
+            { id: 6, name: "Профитроль", price: 90, emoji: "⚪", description: "Заварные шарики с кремом" },
+            { id: 7, name: "Медовик", price: 130, emoji: "🍯", description: "Торт с медовыми коржами" },
+            { id: 8, name: "Красный бархат", price: 160, emoji: "❤️", description: "Торт с кремчизом" },
+            { id: 9, name: "Лимонный тарт", price: 110, emoji: "🍋", description: "Тарт с лимонным курдом" },
+            { id: 10, name: "Шоколадный фондан", price: 140, emoji: "🍫", description: "Горячий шоколадный десерт" },
+            { id: 11, name: "Павлова", price: 120, emoji: "🥝", description: "Меренга с фруктами" },
+            { id: 12, name: "Штрудель", price: 100, emoji: "🍎", description: "Яблочный штрудель" },
+            { id: 13, name: "Канноли", price: 95, emoji: "🇮🇹", description: "Сицилийские трубочки" },
+            { id: 14, name: "Мильфей", price: 125, emoji: "🥐", description: "Слоеное пирожное" },
+            { id: 15, name: "Птичье молоко", price: 110, emoji: "🐦", description: "Нежное суфле в шоколаде" },
+            { id: 16, name: "Картошка", price: 70, emoji: "🥔", description: "Пирожное из бисквитной крошки" },
+            { id: 17, name: "Безе", price: 50, emoji: "☁️", description: "Воздушная меренга" },
+            { id: 18, name: "Корзиночка", price: 85, emoji: "🧺", description: "Песочная корзинка с кремом" },
+            { id: 19, name: "Рулет", price: 90, emoji: "🌀", description: "Бисквитный рулет с джемом" },
+            { id: 20, name: "Пончик", price: 65, emoji: "🍩", description: "Сладкий пончик в глазури" },
+            { id: 21, name: "Круассан", price: 75, emoji: "🥐", description: "Слоеный круассан с начинкой" },
+            { id: 22, name: "Маффин", price: 80, emoji: "🧁", description: "Ванильный маффин с ягодами" },
+            { id: 23, name: "Брауни", price: 95, emoji: "🟫", description: "Шоколадный брауни с орехами" },
+            { id: 24, name: "Кекс", price: 70, emoji: "🍰", description: "Домашний кекс с изюмом" },
+            { id: 25, name: "Тарталетка", price: 60, emoji: "🥧", description: "Мини тарт с фруктами" },
+            { id: 26, name: "Суфле", price: 105, emoji: "💨", description: "Воздушное шоколадное суфле" },
+            { id: 27, name: "Панна-котта", price: 115, emoji: "🍮", description: "Итальянский молочный десерт" },
+            { id: 28, name: "Крем-брюле", price: 125, emoji: "🔥", description: "Заварной крем с карамелью" },
+            { id: 29, name: "Мусс", price: 100, emoji: "🫧", description: "Шоколадный мусс" },
+            { id: 30, name: "Сорбет", price: 85, emoji: "🍧", description: "Фруктовый сорбет" }
+        ];
+
+        let cart = [];
+
+        // Render products
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = products.map(product => `
+                <div class="cake-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="p-6 text-center">
+                        <div class="text-6xl mb-4">${product.emoji}</div>
+                        <h4 class="font-playfair text-xl font-semibold mb-2">${product.name}</h4>
+                        <p class="text-gray-600 text-sm mb-4">${product.description}</p>
+                        <div class="price-som text-2xl font-bold mb-4">${product.price} сом</div>
+                        <button onclick="addToCart(${product.id})" class="w-full bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg transition-colors font-semibold">
+                            Добавить в корзину
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Add to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCartUI();
+            
+            // Add bounce animation to cart button
+            const cartCount = document.getElementById('cart-count');
+            cartCount.classList.add('cart-badge');
+            setTimeout(() => cartCount.classList.remove('cart-badge'), 500);
+        }
+
+        // Update cart UI
+        function updateCartUI() {
+            const cartCount = document.getElementById('cart-count');
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            cartCount.textContent = totalItems;
+            cartTotal.textContent = `${totalPrice} сом`;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-500 text-center">Корзина пуста</p>';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex items-center justify-between py-3 border-b">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-3">${item.emoji}</span>
+                            <div>
+                                <p class="font-semibold">${item.name}</p>
+                                <p class="text-sm text-gray-600">${item.price} сом</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="changeQuantity(${item.id}, -1)" class="bg-gray-200 hover:bg-gray-300 w-8 h-8 rounded-full flex items-center justify-center">-</button>
+                            <span class="w-8 text-center">${item.quantity}</span>
+                            <button onclick="changeQuantity(${item.id}, 1)" class="bg-gray-200 hover:bg-gray-300 w-8 h-8 rounded-full flex items-center justify-center">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Change quantity
+        function changeQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(item => item.id !== productId);
+                }
+                updateCartUI();
+            }
+        }
+
+        // Toggle cart
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-overlay');
+            
+            if (sidebar.classList.contains('translate-x-full')) {
+                sidebar.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        // Checkout
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Корзина пуста!');
+                return;
+            }
+            
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const itemsList = cart.map(item => `${item.name} x${item.quantity}`).join(', ');
+            
+            alert(`Спасибо за заказ!\n\nВаш заказ: ${itemsList}\nИтого: ${totalPrice} сом\n\nМы свяжемся с вами по телефону +996 990 888 511 для подтверждения.\n\nАдрес: ул. Боконбаева 86`);
+            
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        }
+
+        // Initialize
+        renderProducts();
+        updateCartUI();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97fd53a4d7eeeec5',t:'MTc1Nzk5Mzg2Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
